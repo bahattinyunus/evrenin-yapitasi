@@ -1,6 +1,6 @@
 # 🌌 Evrenin Yapıtaşı: Maddeden Yazılıma (From Matter to Bit)
 
-[![Web App](https://img.shields.io/badge/Web_App-10_Interactive_Labs-00f2fe?style=for-the-badge&logo=html5)](index.html)
+[![Web App](https://img.shields.io/badge/Web_App-12_Interactive_Labs-00f2fe?style=for-the-badge&logo=html5)](index.html)
 [![Python Tests](https://img.shields.io/badge/Python_Tests-Passing-06d6a0?style=for-the-badge&logo=python)](cli/test_universe.py)
 [![Physics & Info Theory](https://img.shields.io/badge/Physics-It_From_Bit_%26_Qubit-9d4edd?style=for-the-badge)](docs/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffd166?style=for-the-badge)](LICENSE)
@@ -17,7 +17,7 @@
 
 **"Evren neden ve neyden oluşuyor?"** sorusu, insanlığın 2600 yılı aşkın süredir yanıt aradığı en temel ontolojik ve fiziksel problemdir.
 
-Bu proje; insanlığın evrenin temel yapıtaşlarına dair anlayışının **"Madde"** (Atom/Töz) paradigmasından **"Enerji ve Alanlar"** (Kuantum Alan Teorisi, $E=mc^2$) paradigmasına, son aşamada ise **"Bilgi ve Hesaplama"** (Dijital Fizik, *It from Bit*, *It from Qubit*, Holografik Prensip, Simülasyon Hipotezi) aşamasına nasıl evrildiğini **10 canlı simülasyon laboratuvarı**, **28 kronolojik dönüm noktası**, **24 terimlik Kavram Sözlüğü**, **15 soruluk Kozmik Test**, **6 bölümlük Teori Kütüphanesi**, matematiksel formüller ve **10 modüllü Python hesaplama CLI'ı** ile sistematik olarak sunan kapsamlı bir platformdur.
+Bu proje; insanlığın evrenin temel yapıtaşlarına dair anlayışının **"Madde"** (Atom/Töz) paradigmasından **"Enerji ve Alanlar"** (Kuantum Alan Teorisi, $E=mc^2$) paradigmasına, son aşamada ise **"Bilgi ve Hesaplama"** (Dijital Fizik, *It from Bit*, *It from Qubit*, Holografik Prensip, Simülasyon Hipotezi, Wolfram Ruliad) aşamasına nasıl evrildiğini **12 canlı simülasyon laboratuvarı**, **32 kronolojik dönüm noktası**, **30 terimlik Kavram Sözlüğü**, **18 soruluk Kozmik Test**, **7 bölümlük Teori Kütüphanesi**, matematiksel formüller ve **12 modüllü Python hesaplama CLI'ı** ile sistematik olarak sunan kapsamlı bir platformdur.
 
 ---
 
@@ -53,9 +53,9 @@ flowchart LR
 
 ---
 
-## 🔬 10 İnteraktif Simülasyon Laboratuvarı
+## 🔬 12 İnteraktif Simülasyon Laboratuvarı
 
-Web uygulamasında 10 adet gerçek zamanlı, canlı etkileşimli fizik ve enformasyon simülatörü yer almaktadır:
+Web uygulamasında 12 adet gerçek zamanlı, canlı etkileşimli fizik ve enformasyon simülatörü yer almaktadır:
 
 1. **Atom & Kuantum Orbitalleri Simülatörü:** Demokritos sert küresi, Bohr kuantum yörüngeleri ve Schrödinger kuantum olasılık bulutunun gerçek zamanlı görselleştirmesi ve foton soğurma/sıçrama tetikleyicisi.
 2. **Kuantum Çift Yarık & Dalga Çöküşü:** Fotonların dalga girişimi ve gözlemci dedektörü açıldığında dalga fonksiyonunun parçacığa çöküş dinamiği.
@@ -67,6 +67,8 @@ Web uygulamasında 10 adet gerçek zamanlı, canlı etkileşimli fizik ve enform
 8. **Kozmik Ölçekler ve Seth Lloyd Bilgi Hiyerarşisi:** Planck ölçeğinden ($10^{-35}$ m) Gözlemlenebilir Evrene ($10^{26}$ m) fiziksel boyutlar, kütleler ve bilgi (Bit) kapasiteleri.
 9. **Landauer Bilgi Silme & Maxwell'in İblisi Termodinamik Simülatörü:** Bellek bit akışının Shannon entropisi $H(X)$, sıcaklık ($2.7\text{ K} - 1000\text{ K}$), tek bit Landauer sınırı ($k_B T \ln 2$), silme ısısı ($\Delta Q$) ve canlı Maxwell'in İblisi moleküler gaz odası animasyonu.
 10. **AdS/CFT Holografisi & Ryu-Takayanagi Dolanıklık Ağı ("It from Qubit"):** Poincaré diski üzerinde hiperbolik AdS bulk tensor ağı (MERA), sınır CFT açısı ($\theta_A$), merkezi yük ($c$), minimal jeodezik eğri ($\gamma_A$) ve Ryu-Takayanagi dolanıklık entropisi $S_A = \frac{\text{Area}(\gamma_A)}{4G_N}$.
+11. **Standart Model & Higgs Alanı Çarpıştırıcı Simülatörü:** Evreni oluşturan 17 temel kuantum alanı (6 kuark, 6 lepton, 4 ayar bozonu, 1 skaler Higgs bozonu), Higgs Yukawa bağlaşımı ($y_f = \sqrt{2}m_f/v$), relativistik Lorentz faktörü ($\gamma$), Margolus-Levitin maksimum işlem hızı ve canlı LHC çarpışma izi simülasyonu.
+12. **Wolfram Ruliad & Hipergraf Uzay-Zaman Yeniden Yazma Simülatörü:** Ayrık nedensel hipergraf yeniden yazma kuralları (`spacetime-cone`, `binary-foam`, `wormhole-web`), kuvvet-yönelimli (force-directed) canlı grafik evrimi ve beliren (emergent) Hausdorff uzay boyutu $D_H$ hesabı.
 
 ---
 
@@ -105,25 +107,26 @@ python cli/universe_info.py --json
 
 ```
 evrenin-yapitasi/
-├── index.html                   # Ana interaktif web portalı (8 Lab & Sözlük)
+├── index.html                   # Ana interaktif web portalı (12 Lab, 32 Dönüm Noktası, 30 Sözlük Terimi)
 ├── css/
 │   └── style.css                # Modern kozmik glassmorphic tema & animasyonlar
 ├── js/
-│   ├── physics.js               # Fizik, Bell CHSH ve simülasyon hesaplama motoru
-│   ├── data.js                  # 24 Dönüm noktası, matris, sözlük & quiz veri tabanı
+│   ├── physics.js               # Fizik, Kerr, Ryu-Takayanagi, Standart Model & Hipergraf motoru
+│   ├── data.js                  # 32 Dönüm noktası, matris, 30 sözlük terimi, 18 quiz & 7 makale
 │   ├── audio.js                 # Web Audio API prosedürel kozmik ses sentezleyici (432Hz)
 │   ├── canvas.js                # Arka plan kuantum parçacık ve ağ animasyonu
-│   └── app.js                   # 8 Lab kontrolcüsü, sözlük, quiz ve dil yöneticisi
+│   └── app.js                   # 12 Lab kontrolcüsü, sözlük, quiz ve dil yöneticisi
 ├── cli/
-│   ├── universe_info.py         # Terminal CLI hesaplama aracı
-│   └── test_universe.py         # Fizik denklemleri unit testleri
+│   ├── universe_info.py         # 12 modüllü terminal CLI hesaplama aracı
+│   └── test_universe.py         # Fizik denklemleri unit testleri (11 birim testi)
 ├── docs/
 │   ├── 01_antik_cag_ve_arkhe.md                 # Antik felsefe ve Arkhe incelemesi
 │   ├── 02_kuantum_mekanigi_ve_alan_teorisi.md   # Kuantum alanları ve Standart Model
 │   ├── 03_dijital_fizik_ve_it_from_bit.md       # Dijital fizik, Landauer & Simülasyon
 │   ├── 04_matematiksel_modeller_ve_formuller.md # Sabitler ve temel denklemler
 │   ├── 05_kaynakca_ve_okuma_listesi.md          # Akademik kaynakça ve kitaplar
-│   └── 06_kavram_sozlugu_ve_terimler.md         # Kapsamlı kavram sözlüğü
+│   ├── 06_kavram_sozlugu_ve_terimler.md         # Kapsamlı kavram sözlüğü
+│   └── 07_holografik_uzayzaman_ve_ruliad.md     # Kerr, AdS/CFT, ER=EPR ve Wolfram Ruliad
 ├── src/
 │   ├── types/index.ts           # TypeScript arayüz ve tip tanımları
 │   ├── utils/physics.ts         # TypeScript fizik hesaplama yardımcıları

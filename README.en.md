@@ -1,6 +1,6 @@
 # 🌌 The Building Block of the Universe: From Matter to Bit
 
-[![Web App](https://img.shields.io/badge/Web_App-10_Interactive_Labs-00f2fe?style=for-the-badge&logo=html5)](index.html)
+[![Web App](https://img.shields.io/badge/Web_App-12_Interactive_Labs-00f2fe?style=for-the-badge&logo=html5)](index.html)
 [![Python Tests](https://img.shields.io/badge/Python_Tests-Passing-06d6a0?style=for-the-badge&logo=python)](cli/test_universe.py)
 [![Physics & Info Theory](https://img.shields.io/badge/Physics-It_From_Bit_%26_Qubit-9d4edd?style=for-the-badge)](docs/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffd166?style=for-the-badge)](LICENSE)
@@ -17,7 +17,7 @@
 
 **"What is the universe made of?"** is the primary ontological and physical question humanity has pursued for over 2,600 years.
 
-This platform documents the evolution of our understanding of reality across three grand paradigms: from **"Matter"** (Atom/Substance) to **"Energy and Fields"** (Quantum Field Theory, $E=mc^2$), and finally to **"Information and Computation"** (Digital Physics, *It from Bit*, *It from Qubit*, Holographic Principle, Simulation Hypothesis). It features **10 real-time interactive simulation labs**, **28 chronological historical milestones**, a **24-term Cosmic Conceptual Glossary**, a **15-question Quiz**, **6 Interactive Theory Chapters**, mathematical equations, and a **10-module Python computational CLI tool**.
+This platform documents the evolution of our understanding of reality across three grand paradigms: from **"Matter"** (Atom/Substance) to **"Energy and Fields"** (Quantum Field Theory, $E=mc^2$), and finally to **"Information and Computation"** (Digital Physics, *It from Bit*, *It from Qubit*, Holographic Principle, Simulation Hypothesis, Wolfram Ruliad). It features **12 real-time interactive simulation labs**, **32 chronological historical milestones**, a **30-term Cosmic Conceptual Glossary**, an **18-question Quiz**, **7 Interactive Theory Chapters**, mathematical equations, and a **12-module Python computational CLI tool**.
 
 ---
 
@@ -53,9 +53,9 @@ flowchart LR
 
 ---
 
-## 🔬 10 Interactive Simulation Laboratories
+## 🔬 12 Interactive Simulation Laboratories
 
-The portal features 10 real-time simulators:
+The portal features 12 real-time simulators:
 
 1. **Atomic Models & Orbitals:** Democritus solid sphere, Bohr quantized orbits, and Schrödinger probability cloud with photon excitation trigger.
 2. **Quantum Double Slit & Collapse:** Photon wave interference patterns and observer-induced wavefunction collapse into particle paths.
@@ -65,8 +65,10 @@ The portal features 10 real-time simulators:
 6. **Nick Bostrom Simulation Trilemma:** Bayesian simulation probability calculation $P(\text{Sim}) = \frac{f_p N_I}{f_p N_I + 1}$ with interactive civilizational parameters.
 7. **Quantum Entanglement & Bell Inequality (EPR):** Alice and Bob polarizer angle controls ($\theta_A, \theta_B$), quantum correlation $E(\theta_A, \theta_B) = -\cos(2(\theta_A - \theta_B))$, and CHSH inequality violation test ($S = 2\sqrt{2} \approx 2.828 > 2$).
 8. **Cosmic Scales & Seth Lloyd Information Hierarchy:** Interactive explorer from Planck scale ($10^{-35}$ m) to the Observable Universe ($10^{26}$ m) with masses and information capacities in bits.
-9. **Landauer Bit Erasure & Maxwell's Demon Simulator:** Bitstream Shannon entropy $H(X)$, ambient temperature ($2.7\text{ K} - 1000\text{ K}$), single-bit Landauer limit ($k_B T \ln 2$), dissipated heat ($\Delta Q$), and interactive Maxwell's Demon particle chamber animation.
+9. **Landauer Bit Erasure & Maxwell's Demon Simulator:** Bitstream Shannon entropy $H(X)$, ambient temperature ($2.7\text{ K} - 1000\text{ K}$), single-bit Landauer limit ($k_B T \ln 2$), dissipated heat ($\Delta Q$), and interactive Maxwell'in Demon particle chamber animation.
 10. **AdS/CFT Holography & Ryu-Takayanagi Entanglement Network ("It from Qubit"):** Poincaré disk hyperbolic AdS bulk tensor network, boundary CFT subsystem angle ($\theta_A$), central charge ($c$), minimal geodesic curve ($\gamma_A$), and Ryu-Takayanagi entanglement entropy $S_A = \frac{\text{Area}(\gamma_A)}{4G_N}$.
+11. **Standard Model & Higgs Field Collider Simulator:** All 17 fundamental quantum fields (6 quarks, 6 leptons, 4 gauge bosons, 1 scalar Higgs boson), Higgs Yukawa coupling ($y_f = \sqrt{2}m_f/v$), relativistic Lorentz factor ($\gamma$), Margolus-Levitin bound, and live LHC collision shower animation.
+12. **Wolfram Ruliad & Hypergraph Spacetime Rewriting Simulator:** Discrete causal hypergraph rewriting rules (`spacetime-cone`, `binary-foam`, `wormhole-web`), real-time force-directed graph evolution, and emergent Hausdorff dimension $D_H$ calculation.
 
 ---
 

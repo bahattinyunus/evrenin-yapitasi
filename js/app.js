@@ -557,6 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (labKey === 'scales') initScalesLab();
     else if (labKey === 'landauer') initLandauerLab();
     else if (labKey === 'adscft') initAdSCFTLab();
+    else if (labKey === 'standardmodel') initStandardModelLab();
+    else if (labKey === 'hypergraph') initHypergraphLab();
   }
 
   // LAB 1: Atom & Quantum Orbitals Lab
@@ -1579,6 +1581,359 @@ document.addEventListener('DOMContentLoaded', () => {
     if (angleSlider) angleSlider.oninput = updateRT;
     if (chargeSlider) chargeSlider.oninput = updateRT;
     updateRT();
+  }
+
+  // LAB 11: Standard Model & Higgs Field Collider Simulator
+  let smCanvas, smCtx, smSelectedId = 'top', smTracks = [], smWavePhase = 0;
+  function initStandardModelLab() {
+    const gridEl = document.getElementById('sm-particles-grid');
+    const betaSlider = document.getElementById('sm-beta-slider');
+    const betaVal = document.getElementById('sm-beta-val');
+    const nameEl = document.getElementById('sm-selected-name');
+    const metaEl = document.getElementById('sm-selected-meta');
+    const descEl = document.getElementById('sm-selected-desc');
+    const massVal = document.getElementById('sm-mass-val');
+    const yukawaVal = document.getElementById('sm-yukawa-val');
+    const energyVal = document.getElementById('sm-energy-val');
+    const opsVal = document.getElementById('sm-ops-val');
+    const collideBtn = document.getElementById('sm-collide-btn');
+
+    smCanvas = document.getElementById('sm-canvas');
+    if (smCanvas) {
+      smCtx = smCanvas.getContext('2d');
+      smCanvas.width = smCanvas.parentElement.clientWidth || 360;
+      smCanvas.height = 240;
+    }
+
+    function renderParticleButtons() {
+      if (!gridEl || !window.PhysicsEngine.STANDARD_MODEL_PARTICLES) return;
+      gridEl.innerHTML = '';
+      window.PhysicsEngine.STANDARD_MODEL_PARTICLES.forEach(p => {
+        const btn = document.createElement('button');
+        const isSelected = p.id === smSelectedId;
+        btn.className = `p-2 rounded-xl border text-left transition-all flex flex-col justify-between ${
+          isSelected
+            ? 'bg-slate-800/90 border-quantum-cyan shadow-md scale-[1.02]'
+            : 'bg-slate-950/70 border-slate-800 hover:border-slate-600'
+        }`;
+        const label = currentLang === 'tr' ? p.nameTr : p.nameEn;
+        btn.innerHTML = `
+          <div class="flex justify-between items-center w-full">
+            <span class="text-sm font-extrabold font-mono" style="color:${p.color}">${p.symbol}</span>
+            <span class="text-[9px] font-mono text-slate-400">${p.spin}</span>
+          </div>
+          <div class="text-[10px] text-slate-200 font-medium truncate mt-1">${label}</div>
+        `;
+        btn.onclick = () => {
+          smSelectedId = p.id;
+          renderParticleButtons();
+          updateSM();
+          if (window.CosmicAudio) window.CosmicAudio.playQuantumPing(610);
+        };
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function spawnCollisionShower() {
+      if (!smCanvas) return;
+      const cx = smCanvas.width / 2;
+      const cy = smCanvas.height / 2;
+      smTracks = [];
+      const colors = ['#00f2fe', '#f72585', '#ffbe0b', '#10b981', '#9d4edd'];
+      for (let i = 0; i < 26; i++) {
+        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.25;
+        const speed = 1.8 + Math.random() * 2.8;
+        const curvature = (Math.random() - 0.5) * 0.035;
+        smTracks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          curve: curvature,
+          color: colors[i % colors.length],
+          alpha: 1.0,
+          path: [{ x: cx, y: cy }]
+        });
+      }
+      if (window.CosmicAudio) window.CosmicAudio.playQuantumPing(780);
+    }
+
+    function updateSM() {
+      const beta = betaSlider ? parseFloat(betaSlider.value) : 0.866;
+      const res = window.PhysicsEngine.calculateRelativisticParticle(smSelectedId, beta);
+      const p = res.particle;
+
+      if (betaVal) betaVal.textContent = `${res.beta.toFixed(3)}c (γ = ${res.gamma.toFixed(2)})`;
+      if (nameEl) nameEl.textContent = `${currentLang === 'tr' ? p.nameTr : p.nameEn} (${p.symbol})`;
+      if (metaEl) metaEl.textContent = `Spin: ${p.spin} | Yük: ${p.charge}`;
+      if (descEl) descEl.textContent = currentLang === 'tr' ? p.descTr : p.descEn;
+
+      if (massVal) {
+        massVal.textContent = p.massMeV === 0 ? '0 MeV/c² (Kütlesiz)' : `${p.massMeV.toLocaleString('tr-TR')} MeV/c²`;
+      }
+      if (yukawaVal) {
+        yukawaVal.textContent = p.massMeV === 0 ? '0 (Etkileşimsiz)' : res.yukawaCoupling.toExponential(3);
+      }
+      if (energyVal) {
+        energyVal.textContent = `${window.PhysicsEngine.formatSciNum(res.totalEnergyMeV)} MeV`;
+      }
+      if (opsVal) {
+        opsVal.textContent = `${window.PhysicsEngine.formatSciNum(res.maxOpsPerSec)} op/s`;
+      }
+    }
+
+    if (betaSlider) betaSlider.oninput = updateSM;
+    if (collideBtn) collideBtn.onclick = spawnCollisionShower;
+
+    renderParticleButtons();
+    updateSM();
+    if (smTracks.length === 0) spawnCollisionShower();
+
+    if (!window._smAnimStarted) {
+      window._smAnimStarted = true;
+      function animateSM() {
+        if (activeLab === 'standardmodel' && smCtx && smCanvas) {
+          const w = smCanvas.width;
+          const h = smCanvas.height;
+          const cx = w / 2;
+          const cy = h / 2;
+          smCtx.clearRect(0, 0, w, h);
+          smWavePhase += 0.06;
+
+          // Draw subtle Mexican Hat / Higgs VEV concentric rings
+          for (let r = 24; r <= 96; r += 24) {
+            smCtx.beginPath();
+            smCtx.arc(cx, cy, r + Math.sin(smWavePhase + r * 0.05) * 2, 0, Math.PI * 2);
+            smCtx.strokeStyle = 'rgba(255, 190, 11, 0.14)';
+            smCtx.lineWidth = 1;
+            smCtx.stroke();
+          }
+
+          // Update & draw collider tracks
+          smTracks.forEach(tr => {
+            if (tr.alpha > 0.04) {
+              const cosC = Math.cos(tr.curve);
+              const sinC = Math.sin(tr.curve);
+              const nvx = tr.vx * cosC - tr.vy * sinC;
+              const nvy = tr.vx * sinC + tr.vy * cosC;
+              tr.vx = nvx;
+              tr.vy = nvy;
+              tr.x += tr.vx;
+              tr.y += tr.vy;
+              tr.alpha *= 0.982;
+              tr.path.push({ x: tr.x, y: tr.y });
+              if (tr.path.length > 28) tr.path.shift();
+            }
+
+            if (tr.path.length > 1) {
+              smCtx.beginPath();
+              smCtx.moveTo(tr.path[0].x, tr.path[0].y);
+              for (let i = 1; i < tr.path.length; i++) {
+                smCtx.lineTo(tr.path[i].x, tr.path[i].y);
+              }
+              smCtx.strokeStyle = tr.color;
+              smCtx.globalAlpha = Math.max(0.12, tr.alpha);
+              smCtx.lineWidth = 2;
+              smCtx.stroke();
+              smCtx.globalAlpha = 1.0;
+            }
+          });
+
+          // Central quantum field excitation core
+          const p = window.PhysicsEngine.STANDARD_MODEL_PARTICLES.find(item => item.id === smSelectedId);
+          const coreColor = p ? p.color : '#ffbe0b';
+          const pulseR = 11 + Math.sin(smWavePhase * 2) * 3;
+
+          smCtx.beginPath();
+          smCtx.arc(cx, cy, pulseR, 0, Math.PI * 2);
+          smCtx.fillStyle = coreColor;
+          smCtx.shadowBlur = 16;
+          smCtx.shadowColor = coreColor;
+          smCtx.fill();
+          smCtx.shadowBlur = 0;
+
+          smCtx.fillStyle = '#020617';
+          smCtx.font = 'bold 10px Fira Code, monospace';
+          smCtx.textAlign = 'center';
+          smCtx.textBaseline = 'middle';
+          smCtx.fillText(p ? p.symbol : 'H⁰', cx, cy);
+        }
+        requestAnimationFrame(animateSM);
+      }
+      animateSM();
+    }
+  }
+
+  // LAB 12: Wolfram Ruliad & Hypergraph Spacetime Rewriting Simulator
+  let hgCanvas, hgCtx, hgState = null, hgAutoTimer = null;
+  function initHypergraphLab() {
+    const ruleSelect = document.getElementById('hg-rule-select');
+    const stepBtn = document.getElementById('hg-step-btn');
+    const autoBtn = document.getElementById('hg-auto-btn');
+    const resetBtn = document.getElementById('hg-reset-btn');
+    const stepVal = document.getElementById('hg-step-val');
+    const nodesVal = document.getElementById('hg-nodes-val');
+    const edgesVal = document.getElementById('hg-edges-val');
+    const dimVal = document.getElementById('hg-dim-val');
+
+    hgCanvas = document.getElementById('hg-canvas');
+    if (hgCanvas) {
+      hgCtx = hgCanvas.getContext('2d');
+      hgCanvas.width = hgCanvas.parentElement.clientWidth || 500;
+      hgCanvas.height = 256;
+    }
+
+    function updateHGStats() {
+      if (!hgState) return;
+      const m = window.PhysicsEngine.calculateHypergraphMetrics(hgState);
+      if (stepVal) stepVal.textContent = m.step;
+      if (nodesVal) nodesVal.textContent = m.nodeCount;
+      if (edgesVal) edgesVal.textContent = m.edgeCount;
+      if (dimVal) dimVal.textContent = `${m.emergentDimension.toFixed(2)} D`;
+    }
+
+    function resetHypergraph() {
+      const rule = ruleSelect ? ruleSelect.value : 'spacetime-cone';
+      hgState = window.PhysicsEngine.createInitialHypergraph(rule);
+      updateHGStats();
+    }
+
+    function doStep() {
+      if (!hgState) resetHypergraph();
+      if (hgState.nodes.length >= 150) {
+        if (hgAutoTimer) {
+          clearInterval(hgAutoTimer);
+          hgAutoTimer = null;
+          if (autoBtn) autoBtn.textContent = '▶ Otomatik Evrim';
+        }
+        return;
+      }
+      window.PhysicsEngine.stepHypergraph(hgState);
+      updateHGStats();
+      if (window.CosmicAudio) window.CosmicAudio.playQuantumPing(440 + hgState.step * 15);
+    }
+
+    if (ruleSelect) {
+      ruleSelect.onchange = () => {
+        resetHypergraph();
+      };
+    }
+    if (stepBtn) stepBtn.onclick = doStep;
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        if (hgAutoTimer) {
+          clearInterval(hgAutoTimer);
+          hgAutoTimer = null;
+          if (autoBtn) autoBtn.textContent = '▶ Otomatik Evrim';
+        }
+        resetHypergraph();
+      };
+    }
+    if (autoBtn) {
+      autoBtn.onclick = () => {
+        if (hgAutoTimer) {
+          clearInterval(hgAutoTimer);
+          hgAutoTimer = null;
+          autoBtn.textContent = '▶ Otomatik Evrim';
+        } else {
+          if (hgState && hgState.nodes.length >= 140) resetHypergraph();
+          autoBtn.textContent = '⏸ Durdur';
+          hgAutoTimer = setInterval(doStep, 420);
+        }
+      };
+    }
+
+    if (!hgState) resetHypergraph();
+    else updateHGStats();
+
+    if (!window._hgAnimStarted) {
+      window._hgAnimStarted = true;
+      function animateHG() {
+        if (activeLab === 'hypergraph' && hgCtx && hgCanvas && hgState) {
+          const w = hgCanvas.width;
+          const h = hgCanvas.height;
+          const cx = w / 2;
+          const cy = h / 2;
+          const nodes = hgState.nodes;
+          const edges = hgState.edges;
+
+          // Force-directed relaxation step
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const dx = nodes[j].x - nodes[i].x;
+              const dy = nodes[j].y - nodes[i].y;
+              const distSq = dx * dx + dy * dy + 0.01;
+              const force = 0.00038 / distSq;
+              const fx = dx * force;
+              const fy = dy * force;
+              nodes[i].vx -= fx;
+              nodes[i].vy -= fy;
+              nodes[j].vx += fx;
+              nodes[j].vy += fy;
+            }
+          }
+
+          edges.forEach(([uId, vId]) => {
+            const u = nodes[uId];
+            const v = nodes[vId];
+            if (!u || !v) return;
+            const dx = v.x - u.x;
+            const dy = v.y - u.y;
+            const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+            const targetLen = 0.11;
+            const spring = (dist - targetLen) * 0.045;
+            const fx = (dx / dist) * spring;
+            const fy = (dy / dist) * spring;
+            u.vx += fx;
+            u.vy += fy;
+            v.vx -= fx;
+            v.vy -= fy;
+          });
+
+          nodes.forEach(n => {
+            // Gentle centering gravity
+            n.vx += (0.5 - n.x) * 0.012;
+            n.vy += (0.5 - n.y) * 0.012;
+            n.vx *= 0.82;
+            n.vy *= 0.82;
+            n.x = Math.max(0.08, Math.min(0.92, n.x + n.vx));
+            n.y = Math.max(0.1, Math.min(0.9, n.y + n.vy));
+          });
+
+          hgCtx.clearRect(0, 0, w, h);
+
+          // Draw causal hyperedges
+          edges.forEach(([uId, vId], idx) => {
+            const u = nodes[uId];
+            const v = nodes[vId];
+            if (!u || !v) return;
+            const x1 = u.x * w;
+            const y1 = u.y * h;
+            const x2 = v.x * w;
+            const y2 = v.y * h;
+
+            hgCtx.beginPath();
+            hgCtx.moveTo(x1, y1);
+            hgCtx.lineTo(x2, y2);
+            hgCtx.strokeStyle = idx % 3 === 0 ? 'rgba(0, 242, 254, 0.55)' : 'rgba(157, 78, 221, 0.45)';
+            hgCtx.lineWidth = 1.4;
+            hgCtx.stroke();
+          });
+
+          // Draw nodes
+          nodes.forEach((n, idx) => {
+            const px = n.x * w;
+            const py = n.y * h;
+            hgCtx.beginPath();
+            hgCtx.arc(px, py, idx < 4 ? 4.5 : 3.2, 0, Math.PI * 2);
+            hgCtx.fillStyle = idx < 4 ? '#ffbe0b' : '#00f2fe';
+            hgCtx.fill();
+          });
+        }
+        requestAnimationFrame(animateHG);
+      }
+      animateHG();
+    }
   }
 
   // Initial App Render

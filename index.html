@@ -126,7 +126,7 @@
           <div class="text-xs text-slate-400 font-mono mt-1" data-tr="Evrenin Bilgi Kapasitesi" data-en="Universe Info Capacity">Bilgi Kapasitesi</div>
         </div>
         <div class="glass-panel p-4 rounded-xl border border-slate-800">
-          <div class="text-xl md:text-2xl font-bold text-quantum-emerald font-mono">10 Lab</div>
+          <div class="text-xl md:text-2xl font-bold text-quantum-emerald font-mono">12 Lab</div>
           <div class="text-xs text-slate-400 font-mono mt-1" data-tr="İnteraktif Simülatör" data-en="Interactive Simulators">İnteraktif Lab</div>
         </div>
       </div>
@@ -187,9 +187,9 @@
     <section id="lab" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
       <div class="text-center max-w-3xl mx-auto mb-10">
         <div class="text-xs font-mono text-quantum-pink uppercase tracking-wider mb-1" data-tr="Deneysel ve Görsel Simülasyonlar" data-en="Interactive Simulation Hub">Deneysel ve Görsel Simülasyonlar</div>
-        <h2 class="text-3xl font-extrabold text-white mb-4" data-tr="İnteraktif Fizik & Enformasyon Laboratuvarı (10 Lab)" data-en="Interactive Physics & Information Lab (10 Labs)">İnteraktif Fizik & Enformasyon Laboratuvarı (10 Lab)</h2>
-        <p class="text-slate-300 text-sm md:text-base" data-tr="Farklı tarihsel modelleri, kuantum olgularını, kara delik termodinamiğini ve dijital evren tezlerini 10 canlı simülatör üzerinden deneyimleyin." data-en="Experiment with historical models, quantum phenomena, black hole thermodynamics, and digital universe hypotheses in 10 real-time simulators.">
-          Farklı tarihsel modelleri, kuantum olgularını, kara delik termodinamiğini ve dijital evren tezlerini 10 canlı simülatör üzerinden deneyimleyin.
+        <h2 class="text-3xl font-extrabold text-white mb-4" data-tr="İnteraktif Fizik & Enformasyon Laboratuvarı (12 Lab)" data-en="Interactive Physics & Information Lab (12 Labs)">İnteraktif Fizik & Enformasyon Laboratuvarı (12 Lab)</h2>
+        <p class="text-slate-300 text-sm md:text-base" data-tr="Farklı tarihsel modelleri, kuantum olgularını, kara delik termodinamiğini, Standart Model Higgs alanını ve Wolfram Ruliad hipergraf ağlarını 12 canlı simülatör üzerinden deneyimleyin." data-en="Experiment with historical models, quantum phenomena, black hole thermodynamics, Standard Model Higgs field, and Wolfram Ruliad hypergraph networks in 12 real-time simulators.">
+          Farklı tarihsel modelleri, kuantum olgularını, kara delik termodinamiğini, Standart Model Higgs alanını ve Wolfram Ruliad hipergraf ağlarını 12 canlı simülatör üzerinden deneyimleyin.
         </p>
       </div>
 
@@ -205,6 +205,8 @@
         <button class="lab-nav-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-700 hover:border-cyan-400 text-slate-300 transition-all" data-lab="scales" data-tr="8. Kozmik Ölçekler & Bilgi" data-en="8. Cosmic Scales & Info">8. Kozmik Ölçekler & Bilgi</button>
         <button class="lab-nav-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-700 hover:border-cyan-400 text-slate-300 transition-all" data-lab="landauer" data-tr="9. Landauer & Maxwell İblisi" data-en="9. Landauer & Maxwell Demon">9. Landauer & Maxwell İblisi</button>
         <button class="lab-nav-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-700 hover:border-cyan-400 text-slate-300 transition-all" data-lab="adscft" data-tr="10. AdS/CFT & Ryu-Takayanagi" data-en="10. AdS/CFT & Ryu-Takayanagi">10. AdS/CFT & Ryu-Takayanagi</button>
+        <button class="lab-nav-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-700 hover:border-cyan-400 text-slate-300 transition-all" data-lab="standardmodel" data-tr="11. Standart Model & Higgs" data-en="11. Standard Model & Higgs">11. Standart Model & Higgs</button>
+        <button class="lab-nav-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-700 hover:border-cyan-400 text-slate-300 transition-all" data-lab="hypergraph" data-tr="12. Wolfram Hipergraf & Ruliad" data-en="12. Wolfram Hypergraph & Ruliad">12. Wolfram Hipergraf & Ruliad</button>
       </div>
 
       <!-- LAB 1: Atom & Orbitals -->
@@ -615,6 +617,116 @@
           </div>
         </div>
       </div>
+
+      <!-- LAB 11: Standard Model & Higgs Field Collider -->
+      <div id="lab-standardmodel" class="lab-view hidden glass-panel p-6 rounded-2xl max-w-4xl mx-auto border border-slate-800">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6 pb-4 border-b border-slate-800">
+          <div>
+            <h3 class="text-lg font-bold text-white" data-tr="Standart Model & Higgs Alanı Çarpıştırıcı Simülatörü" data-en="Standard Model & Higgs Field Collider Simulator">Standart Model & Higgs Alanı Çarpıştırıcı Simülatörü</h3>
+            <p class="text-xs text-slate-400" data-tr="Evreni oluşturan 17 temel kuantum alanı, Higgs Yukawa etkileşimi (v ≈ 246 GeV), relativistik Lorentz faktörü ve Margolus-Levitin işlem sınırı." data-en="Explore all 17 fundamental quantum fields, Higgs Yukawa coupling (v ≈ 246 GeV), relativistic Lorentz kinematics, and Margolus-Levitin bound.">Evreni oluşturan 17 temel kuantum alanı, Higgs Yukawa etkileşimi (v ≈ 246 GeV), relativistik Lorentz faktörü ve Margolus-Levitin işlem sınırı.</p>
+          </div>
+          <button id="sm-collide-btn" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-amber-500 to-pink-500 text-slate-950 hover:opacity-90 transition-all shadow-lg">
+            💥 LHC Çarpışması Tetikle (H⁰ Shower)
+          </button>
+        </div>
+
+        <!-- 17 Particle Grid -->
+        <div class="mb-5">
+          <div class="text-xs font-mono text-slate-400 mb-2" data-tr="17 Temel Kuantum Alanı (Kuarklar, Leptonlar, Ayar Bozonları ve Skaler Higgs):" data-en="17 Fundamental Quantum Fields (Quarks, Leptons, Gauge Bosons & Scalar Higgs):">17 Temel Kuantum Alanı (Kuarklar, Leptonlar, Ayar Bozonları ve Skaler Higgs):</div>
+          <div id="sm-particles-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span id="sm-selected-name" class="text-sm font-bold text-quantum-gold font-mono">Üst Kuark (t)</span>
+                <span id="sm-selected-meta" class="text-xs font-mono text-quantum-cyan">Spin: 1/2 | Yük: +2/3</span>
+              </div>
+              <p id="sm-selected-desc" class="text-xs text-slate-300 leading-relaxed">En ağır temel parçacık; Higgs alanı ile Yukawa etkileşimi y_t ≈ 1 düzeyindedir.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300" data-tr="Relativistik Hız (β = v/c):" data-en="Relativistic Velocity (β = v/c):">Relativistik Hız (β = v/c):</span>
+                <span id="sm-beta-val" class="text-quantum-cyan font-bold">0.866c (γ = 2.00)</span>
+              </div>
+              <input type="range" id="sm-beta-slider" min="0" max="0.999" step="0.001" value="0.866" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-2.5 bg-slate-900/90 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-mono">Durgun Kütle (m₀):</div>
+                <div id="sm-mass-val" class="text-xs font-bold text-white font-mono mt-0.5">172,760 MeV/c²</div>
+              </div>
+              <div class="p-2.5 bg-slate-900/90 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-mono">Higgs Yukawa (y_f):</div>
+                <div id="sm-yukawa-val" class="text-xs font-bold text-quantum-gold font-mono mt-0.5">0.9922</div>
+              </div>
+              <div class="p-2.5 bg-slate-900/90 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-mono">Toplam Enerji (E = γmc²):</div>
+                <div id="sm-energy-val" class="text-xs font-bold text-quantum-pink font-mono mt-0.5">345,520 MeV</div>
+              </div>
+              <div class="p-2.5 bg-slate-900/90 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-mono">Margolus-Levitin (ν_max):</div>
+                <div id="sm-ops-val" class="text-xs font-bold text-quantum-emerald font-mono mt-0.5">3.34 × 10²⁶ op/s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 flex flex-col items-center justify-center">
+            <canvas id="sm-canvas" class="w-full h-60"></canvas>
+            <span class="text-xs font-mono text-slate-400 mt-2">Kuantum Alan Uyarımı, Meksika Şapkası V(φ) & Çarpışma İzi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 12: Wolfram Ruliad & Hypergraph Spacetime Rewriting -->
+      <div id="lab-hypergraph" class="lab-view hidden glass-panel p-6 rounded-2xl max-w-4xl mx-auto border border-slate-800">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6 pb-4 border-b border-slate-800">
+          <div>
+            <h3 class="text-lg font-bold text-white" data-tr="Wolfram Hipergraf & Ruliad Uzay-Zaman Yeniden Yazma Simülatörü" data-en="Wolfram Hypergraph & Ruliad Spacetime Rewriting Simulator">Wolfram Hipergraf & Ruliad Uzay-Zaman Yeniden Yazma Simülatörü</h3>
+            <p class="text-xs text-slate-400" data-tr="Uzay-zaman sürekliliğinin ayrık nedensel hipergraf yeniden yazma (rewriting) kurallarından belirişi (emergent geometry)." data-en="Emergence of continuous spacetime geometry from discrete causal hypergraph rewriting rules.">Uzay-zaman sürekliliğinin ayrık nedensel hipergraf yeniden yazma (rewriting) kurallarından belirişi (emergent geometry).</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="hg-rule-select" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-quantum-cyan focus:outline-none">
+              <option value="spacetime-cone">Kural 1: {{x,y},{y,z}} → {{x,y},{y,w},{w,z},{z,x}} (3D Konisi)</option>
+              <option value="binary-foam">Kural 2: {{x,y}} → {{x,z},{z,y},{y,x}} (Kuantum Köpük)</option>
+              <option value="wormhole-web">Kural 3: {{x,y,z}} → {{x,u},{u,y},{y,z},{z,u}} (ER=EPR Köprüsü)</option>
+            </select>
+            <button id="hg-step-btn" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500/20 text-quantum-cyan border border-quantum-cyan/50 hover:bg-cyan-500/30 transition-all">+1 İterasyon</button>
+            <button id="hg-auto-btn" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-purple-500/20 text-quantum-purple border border-quantum-purple/50 hover:bg-purple-500/30 transition-all">▶ Otomatik Evrim</button>
+            <button id="hg-reset-btn" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-all">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-center">
+            <div class="text-[11px] text-slate-400 font-mono">Kozmik Adım (t):</div>
+            <div id="hg-step-val" class="text-sm font-bold text-quantum-cyan font-mono mt-0.5">0</div>
+          </div>
+          <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-center">
+            <div class="text-[11px] text-slate-400 font-mono">Uzay Düğümleri (|V|):</div>
+            <div id="hg-nodes-val" class="text-sm font-bold text-white font-mono mt-0.5">4</div>
+          </div>
+          <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-center">
+            <div class="text-[11px] text-slate-400 font-mono">Nedensel Bağlar (|E|):</div>
+            <div id="hg-edges-val" class="text-sm font-bold text-quantum-purple font-mono mt-0.5">4</div>
+          </div>
+          <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 text-center">
+            <div class="text-[11px] text-slate-400 font-mono">Beliren Boyut (D_H):</div>
+            <div id="hg-dim-val" class="text-sm font-bold text-quantum-emerald font-mono mt-0.5">2.00 D</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 flex flex-col items-center justify-center">
+          <canvas id="hg-canvas" class="w-full h-64"></canvas>
+          <span class="text-xs font-mono text-slate-400 mt-2">Canlı Kuvvet-Yönelimli (Force-Directed) Ruliad Hipergraf Dokusu</span>
+        </div>
+      </div>
     </section>
 
     <!-- VISUAL BANNER 3: Quantum Fields & Wave Mechanics -->
@@ -708,10 +820,10 @@
     <!-- SECTION: THEORY COMPENDIUM -->
     <section id="theory" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="text-xs font-mono text-quantum-gold uppercase tracking-wider mb-1" data-tr="Akademik Dokümantasyon (6 Bölüm)" data-en="Academic Compendium (6 Chapters)">Akademik Dokümantasyon (6 Bölüm)</div>
+        <div class="text-xs font-mono text-quantum-gold uppercase tracking-wider mb-1" data-tr="Akademik Dokümantasyon (7 Bölüm)" data-en="Academic Compendium (7 Chapters)">Akademik Dokümantasyon (7 Bölüm)</div>
         <h2 class="text-3xl font-extrabold text-white mb-4" data-tr="Teori ve Makale Kütüphanesi" data-en="Theory & Article Library">Teori ve Makale Kütüphanesi</h2>
-        <p class="text-slate-300 text-sm md:text-base" data-tr="Depo içerisinde yer alan 6 kapsamlı araştırma belgesini ve kuramsal makaleyi incelemek için kartlara tıklayın." data-en="Click on any card to read the 6 in-depth research chapters and theoretical treatises included in the repository.">
-          Depo içerisinde yer alan 6 kapsamlı araştırma belgesini ve kuramsal makaleyi incelemek için kartlara tıklayın.
+        <p class="text-slate-300 text-sm md:text-base" data-tr="Depo içerisinde yer alan 7 kapsamlı araştırma belgesini ve kuramsal makaleyi incelemek için kartlara tıklayın." data-en="Click on any card to read the 7 in-depth research chapters and theoretical treatises included in the repository.">
+          Depo içerisinde yer alan 7 kapsamlı araştırma belgesini ve kuramsal makaleyi incelemek için kartlara tıklayın.
         </p>
       </div>
 
@@ -756,9 +868,9 @@
     <section id="quiz" class="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
       <div class="text-center mb-8">
         <div class="text-xs font-mono text-quantum-cyan uppercase tracking-wider mb-1" data-tr="Bilgi Değerlendirmesi" data-en="Knowledge Evaluation">Bilgi Değerlendirmesi</div>
-        <h2 class="text-3xl font-extrabold text-white mb-2" data-tr="Kozmik Enformasyon Testi (15 Soru)" data-en="Cosmic Information Quiz (15 Questions)">Kozmik Enformasyon Testi (15 Soru)</h2>
-        <p class="text-slate-300 text-xs md:text-sm" data-tr="Maddeden Yazılıma uzanan 2600 yıllık serüvendeki 15 kritik kavramı test edin." data-en="Test your knowledge on 15 key milestones from Ancient matter to Digital physics.">
-          Maddeden Yazılıma uzanan 2600 yıllık serüvendeki 15 kritik kavramı test edin.
+        <h2 class="text-3xl font-extrabold text-white mb-2" data-tr="Kozmik Enformasyon Testi (18 Soru)" data-en="Cosmic Information Quiz (18 Questions)">Kozmik Enformasyon Testi (18 Soru)</h2>
+        <p class="text-slate-300 text-xs md:text-sm" data-tr="Maddeden Yazılıma uzanan 2600 yıllık serüvendeki 18 kritik kavramı test edin." data-en="Test your knowledge on 18 key milestones from Ancient matter to Digital physics.">
+          Maddeden Yazılıma uzanan 2600 yıllık serüvendeki 18 kritik kavramı test edin.
         </p>
       </div>
 

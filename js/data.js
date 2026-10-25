@@ -260,6 +260,25 @@ window.APP_DATA = {
       tag: 'Kuantum Belirsizliği'
     },
     {
+      id: 'dirac-antimatter',
+      year: '1928',
+      era: 'quantum',
+      title: 'Dirac Denklemi: Relativistik Kuantum ve Antimaddenin Keşfi',
+      titleEn: 'The Dirac Equation: Relativistic Quantum Mechanics & Antimatter',
+      thinker: 'Paul Adrien Maurice Dirac',
+      summary: 'Özel görelilik ile kuantum mekaniğini tek bir denklemde birleştirerek elektron spinini açıkladı ve "Antimadde"nin (pozitron) varlığını matematiksel olarak öngördü.',
+      summaryEn: 'Unified special relativity and quantum mechanics, naturally explaining electron spin and predicting the existence of antimatter.',
+      quote: 'Denklemim benden daha akıllıydı; evrenin diğer yarısını (antimaddeyi) kendi başına ortaya çıkardı.',
+      quoteAuthor: 'Paul Dirac',
+      fullDescription: 'Dirac, Schrödinger denklemini ışık hızına yakın hareket eden elektronlar için yeniden formüle ettiğinde denklemin negatif enerjili çözümleri olduğunu fark etti. Bu çözümler, maddeyle çarpıştığında %100 saf enerjiye (fotonlara) dönüşen "Antimadde" parçacıklarının (1932\'de keşfedilen pozitron) varlığını kanıtladı.',
+      fullDescriptionEn: 'Dirac\'s relativistic wave equation predicted that every fundamental fermion has an antiparticle partner of equal mass and opposite charge.',
+      keyConcepts: ['Dirac Spinoru (ψ)', 'Antimadde (Pozitron)', 'Çift Oluşumu & Yok Olma'],
+      formula: '(i \\hbar \\gamma^\\mu \\partial_\\mu - m c) \\psi = 0',
+      impact: 'Kuantum Alan Teorisinin (QED) temelini attı ve madde-enerji dönüşümünün en saf kanıtını sundu.',
+      impactEn: 'Founded Quantum Electrodynamics (QED) and revealed matter-antimatter annihilation into pure energy.',
+      tag: 'Dirac & Antimadde'
+    },
+    {
       id: 'bell-theorem',
       year: '1964',
       era: 'quantum',
@@ -295,6 +314,25 @@ window.APP_DATA = {
       impact: 'Maddenin katı yanılsamasını tamamen yıktı.',
       impactEn: 'Demolished the solid-matter illusion, revealing reality as coupled vibrating fields.',
       tag: 'Standart Model & QFT'
+    },
+    {
+      id: 'higgs-boson-field',
+      year: '1964 / 2012',
+      era: 'quantum',
+      title: 'Higgs Alanı ve Bozonu: Kütlenin Kendiliğinden Simetri Kırılmasıyla Doğuşu',
+      titleEn: 'The Higgs Field & Boson: Origin of Mass via Symmetry Breaking',
+      thinker: 'Peter Higgs, François Englert & CERN (ATLAS/CMS)',
+      summary: 'Temel parçacıkların kütlesinin içsel bir özellik olmadığını, uzayın tamamını dolduran skaler Higgs alanıyla (VEV = 246 GeV) etkileşimlerinden doğduğunu kanıtladılar.',
+      summaryEn: 'Demonstrated that elementary particles acquire mass not intrinsically, but through Yukawa and gauge interactions with the ubiquitous Higgs field.',
+      quote: 'Kütle bir töz değil, parçacıkların kuantum vakumundaki Higgs alanıyla kurduğu etkileşimin direncidir.',
+      quoteAuthor: 'Peter Higgs / CERN',
+      fullDescription: '1964\'te kuramsallaştırılan ve 4 Temmuz 2012\'de CERN Büyük Hadron Çarpıştırıcısında (LHC) 125.25 GeV kütleyle keşfedilen Higgs bozonu, elektrozayıf simetri kırılmasını doğruladı. Kütlesiz doğan W/Z bozonları, kuarklar ve leptonlar Higgs alanıyla etkileşerek kütle kazanır.',
+      fullDescriptionEn: 'Confirmed in 2012 at CERN LHC, the Higgs boson proves that rest mass emerges dynamically from spontaneous symmetry breaking of the quantum vacuum.',
+      keyConcepts: ['Higgs Vakum Beklenti Değeri (246 GeV)', 'Yukawa Etkileşimi', 'Simetri Kırılması'],
+      formula: 'm_f = \\frac{y_f v}{\\sqrt{2}} \\quad (v \\approx 246.22\\text{ GeV})',
+      impact: 'Standart Modelin son eksik taşını tamamladı ve "kütle nedir?" sorusunu alan etkileşimine indirgedi.',
+      impactEn: 'Completed the Standard Model and reduced intrinsic mass to quantum field coupling.',
+      tag: 'Higgs & Kütle Kökeni'
     },
     {
       id: 'turing-computation',
@@ -481,6 +519,44 @@ window.APP_DATA = {
       impact: 'Modern kuantum bilgisayar donanımlarının ve kuantum algoritmalarının (Shor, Grover) doğuşunu tetikledi.',
       impactEn: 'Catalyzed the global race to build universal quantum computers.',
       tag: 'Kuantum Simülatörü'
+    },
+    {
+      id: 'no-cloning-1982',
+      year: '1982',
+      era: 'digital',
+      title: 'Klonlanamazlık Teoremi: Kuantum Bilgisinin Mutlak Korunumu',
+      titleEn: 'No-Cloning Theorem: Absolute Conservation of Quantum Information',
+      thinker: 'William Wootters, Wojciech Zurek & Dennis Dieks',
+      summary: 'Bilinmeyen bir kuantum süperpozisyon durumunun birebir kopyasının üretilemeyeceğini, bilginin ne yok edilebildiğini ne de klonlanabildiğini ispatladılar.',
+      summaryEn: 'Proved that an arbitrary unknown quantum state cannot be duplicated, establishing the conservation of quantum information.',
+      quote: 'Klasik bilgi sınırsızca kopyalanabilir; ancak kuantum bilgisi benzersizdir ve üniterlik yasasıyla korunur.',
+      quoteAuthor: 'Wojciech Zurek',
+      fullDescription: 'Kuantum mekaniğinin doğrusallığı (linearity) ve üniterliği gereği, |ψ⟩ durumunu bozmadan ikinci bir kopyasını yaratacak hiçbir fiziksel işlem (U|ψ⟩|0⟩ = |ψ⟩|ψ⟩) var olamaz. Bu teorem, bilginin fiziksel evrendeki en temel korunan büyüklük olduğunu gösterdi.',
+      fullDescriptionEn: 'By linearity of quantum mechanics, no unitary operation can clone an unknown state, protecting causality and enabling quantum cryptography.',
+      keyConcepts: ['Klonlanamazlık (No-Cloning)', 'Üniterlik (Unitarity)', 'Kuantum Kriptografi'],
+      formula: '\\hat{U} |\\psi\\rangle |0\\rangle \\neq |\\psi\\rangle |\\psi\\rangle',
+      impact: 'Kuantum ışınlama protokollerini ve kırılması imkansız kuantum şifreleme ağlarını mümkün kıldı.',
+      impactEn: 'Secured quantum key distribution (QKD) and resolved superluminal signaling paradoxes.',
+      tag: 'No-Cloning & Üniterlik'
+    },
+    {
+      id: 'margolus-levitin-1998',
+      year: '1998',
+      era: 'digital',
+      title: 'Margolus-Levitin Teoremi: Doğanın Maksimum İşlem Hızı (Saat Frekansı)',
+      titleEn: 'Margolus-Levitin Theorem: Nature\'s Ultimate Processing Speed Limit',
+      thinker: 'Norman Margolus & Lev B. Levitin',
+      summary: 'Enerjisi E olan herhangi bir fiziksel sistemin saniyede gerçekleştirebileceği maksimum mantıksal işlem sayısının 2E / (πℏ) ile sınırlı olduğunu kanıtladılar.',
+      summaryEn: 'Proved that any physical system with energy E can perform at most 2E / (πℏ) orthogonal quantum state transitions per second.',
+      quote: 'Enerji sadece iş yapma kapasitesi değil; doğanın saniyede yapabileceği maksimum hesaplama hızıdır.',
+      quoteAuthor: 'Norman Margolus & Lev Levitin',
+      fullDescription: 'Margolus-Levitin sınırı, enerji (E) ile bilgi işleme hızı (ops/s) arasında doğrudan bir eşitlik kurdu: 1 Joule enerjiye sahip bir kuantum sistemi saniyede en fazla ~6 × 10³³ mantıksal işlem yapabilir. Enerji, evrensel bilgisayarın işlemci saat frekansıdır.',
+      fullDescriptionEn: 'Established a direct proportionality between energy and computational clock speed: 1 Joule permits at most 6 × 10³³ operations per second.',
+      keyConcepts: ['Kuantum Hız Sınırı', 'İşlem / Joule Oranı', 'Evrensel Saat Frekansı'],
+      formula: 'R_{\\max} = \\frac{2 E}{\\pi \\hbar} \\approx 6.06 \\times 10^{33} \\text{ ops/s/J}',
+      impact: 'Seth Lloyd\'un evrenin toplam işlem kapasitesini (10¹²² işlem) hesaplamasını sağladı.',
+      impactEn: 'Enabled exact calculation of the computational power of black holes and the observable universe.',
+      tag: 'Kuantum Hız Sınırı'
     },
     {
       id: 'ryu-takayanagi-2006',
@@ -881,6 +957,48 @@ window.APP_DATA = {
       ],
       explanation: 'Ruliad, olası tüm algoritmik yeniden yazma kurallarının tüm olası başlangıç koşullarıyla çalıştırılmasından doğan nihai hesaplama nesnesidir; insan gözlemciler bu yapının belirli bir kesitini fizik yasaları olarak algılar.',
       explanationEn: 'The Ruliad is the entangled limit of everything that is computationally possible; physical laws emerge from how bounded observers sample it.'
+    },
+    {
+      id: 16,
+      category: 'Standart Model & Alan Kuramı',
+      question: 'Standart Model\'de temel fermiyonlara (kuarklar ve elektronlar) ve W/Z bozonlarına durgun kütle kazandıran mekanizma nedir?',
+      questionEn: 'In the Standard Model, what mechanism grants rest mass to elementary fermions and W/Z gauge bosons?',
+      options: [
+        { text: 'Uzayın tamamını dolduran skaler Higgs alanı (VEV ≈ 246 GeV) ile kendiliğinden simetri kırılması ve Yukawa etkileşimi', textEn: 'Spontaneous symmetry breaking and Yukawa coupling with the ubiquitous scalar Higgs field (VEV ≈ 246 GeV)', isCorrect: true },
+        { text: 'Parçacıkların kendi etrafında ışık hızından hızlı dönmesi', textEn: 'Particles spinning faster than the speed of light around their axes', isCorrect: false },
+        { text: 'Dünya\'nın manyetik alanının parçacıkları sıkıştırması', textEn: 'Earth\'s magnetic field compressing the particles', isCorrect: false },
+        { text: 'Fotonların birbirine yapışarak katılaşması', textEn: 'Photons sticking together and solidifying', isCorrect: false }
+      ],
+      explanation: 'Temel parçacıklar içsel olarak kütlesizdir; vakum beklenti değeri v ≈ 246.22 GeV olan Higgs alanıyla etkileşime girerek (m_f = y_f v / √2) durgun kütle kazanırlar.',
+      explanationEn: 'Elementary particles acquire rest mass through their coupling to the non-zero vacuum expectation value (246.22 GeV) of the Higgs field.'
+    },
+    {
+      id: 17,
+      category: 'Relativistik Kuantum Mekaniği',
+      question: 'Paul Dirac\'ın 1928\'de özel görelilik ile kuantum mekaniğini birleştiren ünlü denklemi doğa hakkında hangi devrimsel öngörüde bulunmuştur?',
+      questionEn: 'What revolutionary prediction did Paul Dirac\'s 1928 relativistic quantum equation make about nature?',
+      options: [
+        { text: 'Her temel parçacığın eşit kütleli ve zıt yüklü bir "Antimadde" ikizinin (örn. Pozitron) var olduğunu', textEn: 'That every fundamental fermion has an "Antimatter" twin of equal mass and opposite charge (e.g., Positron)', isCorrect: true },
+        { text: 'Zamanın geriye doğru aktığını ve kütleçekimin olmadığını', textEn: 'That time flows backward and gravity does not exist', isCorrect: false },
+        { text: 'Atomların bölünemez katı küpler olduğunu', textEn: 'That atoms are indivisible solid cubes', isCorrect: false },
+        { text: 'Işık hızının sonsuz olduğunu', textEn: 'That the speed of light is infinite', isCorrect: false }
+      ],
+      explanation: 'Dirac denklemi (iγ^μ ∂_μ - m)ψ = 0, elektronun spin-1/2 doğasını matematiksel olarak türetmiş ve 1932\'de Carl Anderson tarafından keşfedilen antimaddeyi (pozitronu) öngörmüştür.',
+      explanationEn: 'Dirac\'s equation naturally accounted for fermion spin and predicted antimatter prior to its experimental discovery in cosmic rays.'
+    },
+    {
+      id: 18,
+      category: 'Kuantum Hesaplama Sınırları',
+      question: 'Margolus-Levitin teoremine göre 1 Joule enerjiye sahip bir kuantum sistemi saniyede en fazla kaç mantıksal durum geçişi (işlem) yapabilir?',
+      questionEn: 'According to the Margolus-Levitin theorem, at most how many quantum logic operations per second can 1 Joule of energy perform?',
+      options: [
+        { text: 'R_max = 2E / (π ℏ) ≈ 6 × 10^33 işlem/saniye', textEn: 'R_max = 2E / (π ℏ) ≈ 6 × 10^33 operations/second', isCorrect: true },
+        { text: 'Saniyede yalnızca 100 işlem', textEn: 'Only 100 operations per second', isCorrect: false },
+        { text: 'Enerjiden bağımsız olarak sonsuz işlem', textEn: 'Infinite operations regardless of energy', isCorrect: false },
+        { text: 'Yalnızca 1 işlem/yıl', textEn: 'Only 1 operation per year', isCorrect: false }
+      ],
+      explanation: 'Margolus-Levitin sınırı R_max = 2E / (πℏ), bir sistemin enerjisinin doğrudan onun maksimum bilgi işleme (saat frekansı) kapasitesi olduğunu kanıtlar.',
+      explanationEn: 'The Margolus-Levitin bound establishes that energy directly dictates the maximum quantum clock rate (~6.06 × 10^33 ops/sec per Joule).'
     }
   ],
 
@@ -1052,6 +1170,48 @@ window.APP_DATA = {
       category: 'information',
       defTr: 'Stephen Wolfram\'ın uzayzamanı ayrık düğümlerin yeniden yazıldığı bir hipergraf olarak modellediği ve mümkün olan tüm hesaplamaların bütününü (Ruliad) temel varlık saydığı kuram.',
       defEn: 'Wolfram\'s framework modeling spacetime as discrete evolving hypergraphs embedded within the Ruliad—the entangled limit of all possible computations.'
+    },
+    {
+      term: 'Higgs Alanı ve Mekanizması',
+      termEn: 'Higgs Field & Mechanism',
+      category: 'quantum',
+      defTr: 'Vakum beklenti değeri v ≈ 246.22 GeV ile tüm uzayı dolduran ve kendiliğinden simetri kırılması yoluyla temel parçacıklara durgun kütle kazandıran skaler kuantum alanı.',
+      defEn: 'Ubiquitous scalar quantum field (VEV ≈ 246.22 GeV) that imparts rest mass to gauge bosons and fermions via spontaneous symmetry breaking.'
+    },
+    {
+      term: 'Dirac Denklemi & Antimadde',
+      termEn: 'Dirac Equation & Antimatter',
+      category: 'quantum',
+      defTr: 'Özel görelilik ile kuantum mekaniğini birleştiren (iγ^μ ∂_μ - m)ψ = 0 denklemi; her fermiyonun zıt yüklü bir antiparçacığı (antimadde) olduğunu kanıtlamıştır.',
+      defEn: 'Relativistic quantum wave equation unifying special relativity and spin-1/2 mechanics, predicting antiparticles for all fermions.'
+    },
+    {
+      term: 'Kuantum Işınlama (Quantum Teleportation)',
+      termEn: 'Quantum Teleportation',
+      category: 'information',
+      defTr: 'Madde veya enerjiyi taşımadan, paylaşılan bir EPR dolanıklık çifti ve 2 klasik bit yardımıyla bilinmeyen bir kuantum durumunun (|ψ⟩) uzaktaki bir noktaya aktarılması protokolü.',
+      defEn: 'Protocol transmitting an unknown quantum state across space using pre-shared EPR entanglement and two classical bits without moving physical matter.'
+    },
+    {
+      term: 'MERA Tensor Ağı',
+      termEn: 'MERA Tensor Network',
+      category: 'cosmology',
+      defTr: 'Çok Ölçekli Dolanıklık Yeniden Normalleştirme Ansatzi; sınır kuantum dolanıklığının hiyerarşik katmanlarla hiperbolik AdS uzay-zaman geometrisini nasıl inşa ettiğini gösteren ağ modeli.',
+      defEn: 'Multi-scale Entanglement Renormalization Ansatz; a tensor network architecture that离散ly realizes hyperbolic AdS bulk geometry from boundary entanglement.'
+    },
+    {
+      term: 'Kara Delik Bilgi Paradoksu',
+      termEn: 'Black Hole Information Paradox',
+      category: 'cosmology',
+      defTr: 'Hawking ışımasıyla buharlaşan bir kara deliğin içine düşen kuantum bilgisinin yok olup olmadığı sorusu; Page eğrisi ve holografik üniterlik ile bilginin korunduğu gösterilmiştir.',
+      defEn: 'Conflict between general relativity and quantum unitarity over whether information falling into a black hole is lost during Hawking evaporation; resolved via Page curve & holography.'
+    },
+    {
+      term: 'Karanlık Enerji & Vakum Enerjisi',
+      termEn: 'Dark Energy & Vacuum Energy',
+      category: 'cosmology',
+      defTr: 'Gözlemlenebilir evrenin kütle-enerji bütçesinin ~%68\'ini oluşturan ve uzay-zaman dokusunun ivmelenerek genişlemesini sağlayan kozmolojik vakum enerji yoğunluğu (Λ).',
+      defEn: 'Cosmological vacuum energy component constituting ~68% of the universe\'s energy budget and driving the accelerated expansion of spacetime.'
     }
   ],
 
@@ -1137,8 +1297,22 @@ window.APP_DATA = {
       summaryTr: 'Antik felsefe, kuantum mekaniği, enformasyon termodinamiği ve holografik kozmolojiye ait 24 temel kavramın ansiklopedik tanımları.',
       summaryEn: 'Encyclopedic definitions of 24 foundational terms across ancient ontology, quantum mechanics, information theory, and holography.',
       formula: 'S(\\rho) = -\\text{Tr}(\\rho \\ln \\rho) \\quad \\& \\quad I(A:B) = S(A) + S(B) - S(AB)',
-      contentTr: `Bu doküman, projede yer alan 4 ana disiplindeki (Antik Doğa Felsefesi, Kuantum Mekaniği, Enformasyon Teorisi ve Holografik Kozmoloji) 24 kritik terimin etimolojik kökenlerini, matematiksel formüllerini ve modern fizikteki karşılıklarını sistematik olarak inceler.\n\n• Antik Ontoloji: Arkhe, Apeiron, Atomos, Kenos, Logos, Panta Rhei, Hilomorfizm (Hyle & Morphe).\n• Kuantum Fiziği: Planck Ölçeği, Süperpozisyon, Dalga Fonksiyonu Çöküşü, Kuantum Dolanıklığı (EPR), Klonlanamazlık Teoremi, Margolus-Levitin Sınırı.\n• Enformasyon & Termodinamik: Bit & Qubit, Shannon Entropisi, Von Neumann Entropisi, Landauer İlkesi, Maxwell'in İblisi, Hücresel Otomat, Ruliad.\n• Kozmoloji & Holografi: Bekenstein Sınırı, Bekenstein-Hawking Kara Delik Entropisi, Kerr Ergoküresi & Penrose Süreci, Holografik İlke, AdS/CFT İkiliği, Ryu-Takayanagi Formülü, ER=EPR, Simülasyon Trilemması.`,
-      contentEn: `Systematically examines 24 core concepts spanning four disciplines:\n\n• Ancient Ontology: Arche, Apeiron, Atomos, Logos, Hylomorphism.\n• Quantum Physics: Planck Scale, Superposition, Entanglement, No-Cloning Theorem, Margolus-Levitin Bound.\n• Information & Thermodynamics: Qubit, Shannon & Von Neumann Entropy, Landauer's Principle, Maxwell's Demon, Cellular Automata, Ruliad.\n• Cosmology & Holography: Bekenstein Bound, Kerr Ergosphere & Penrose Process, Holographic Principle, AdS/CFT, Ryu-Takayanagi Formula, ER=EPR, Simulation Argument.`
+      contentTr: `Bu doküman, projede yer alan 4 ana disiplindeki (Antik Doğa Felsefesi, Kuantum Mekaniği, Enformasyon Teorisi ve Holografik Kozmoloji) 30 kritik terimin etimolojik kökenlerini, matematiksel formüllerini ve modern fizikteki karşılıklarını sistematik olarak inceler.\n\n• Antik Ontoloji: Arkhe, Apeiron, Atomos, Kenos, Logos, Panta Rhei, Hilomorfizm (Hyle & Morphe).\n• Kuantum Fiziği: Planck Ölçeği, Süperpozisyon, Dirac Denklemi, Higgs Mekanizması, Kuantum Dolanıklığı (EPR), Klonlanamazlık Teoremi, Margolus-Levitin Sınırı.\n• Enformasyon & Termodinamik: Bit & Qubit, Kuantum Işınlama, Shannon Entropisi, Von Neumann Entropisi, Landauer İlkesi, Maxwell'in İblisi, Hücresel Otomat, Ruliad.\n• Kozmoloji & Holografi: Bekenstein Sınırı, Kara Delik Bilgi Paradoksu, Kerr Ergoküresi & Penrose Süreci, Holografik İlke, AdS/CFT İkiliği, Ryu-Takayanagi Formülü, MERA Tensor Ağı, ER=EPR, Karanlık Enerji, Simülasyon Trilemması.`,
+      contentEn: `Systematically examines 30 core concepts spanning four disciplines:\n\n• Ancient Ontology: Arche, Apeiron, Atomos, Logos, Hylomorphism.\n• Quantum Physics: Planck Scale, Superposition, Dirac Equation, Higgs Field, Entanglement, No-Cloning Theorem, Margolus-Levitin Bound.\n• Information & Thermodynamics: Qubit, Quantum Teleportation, Shannon & Von Neumann Entropy, Landauer's Principle, Maxwell's Demon, Cellular Automata, Ruliad.\n• Cosmology & Holography: Bekenstein Bound, Information Paradox, Kerr Ergosphere & Penrose Process, Holographic Principle, AdS/CFT, Ryu-Takayanagi Formula, MERA Tensor Network, ER=EPR, Dark Energy, Simulation Argument.`
+    },
+    {
+      id: 'doc-07',
+      path: 'docs/07_holografik_uzayzaman_ve_ruliad.md',
+      badgeColor: 'cyan',
+      pagesTr: 'Bölüm 7 • Holografik Uzay-Zaman & Ruliad',
+      pagesEn: 'Chapter 7 • Holographic Spacetime & Ruliad',
+      titleTr: 'Holografik Uzay-Zaman, "It from Qubit", ER=EPR ve Ruliad',
+      titleEn: 'Holographic Spacetime, "It from Qubit", ER=EPR & The Ruliad',
+      summaryTr: 'Uzay-zamanın kuantum dolanıklıktan türemesi, Ryu-Takayanagi jeodezikleri, ER=EPR solucan delikleri, Kerr-Penrose süreci ve Wolfram hipergraf kozmolojisi.',
+      summaryEn: 'Emergent spacetime from quantum entanglement, Ryu-Takayanagi geodesics, ER=EPR wormholes, Kerr-Penrose extraction, and Wolfram hypergraphs.',
+      formula: 'S_A = \\frac{\\text{Area}(\\gamma_A)}{4 G_N \\hbar}, \\quad \\text{ER} \\equiv \\text{EPR}, \\quad \\eta_{\\text{Penrose}} \\le 29.29\\%',
+      contentTr: `21. yüzyıl teorik fiziği, uzay ve zamanın temel yapıtaşları olmadığını, altta yatan kuantum dolanıklık ağlarından ve algoritmik hipergraf kurallarından "türeyen" (emergent) bir hologram olduğunu ortaya koymuştur.\n\n1. Dönen (Kerr) Kara Delik ve Penrose Süreci: Dönen kara delikler uzay-zamanı ergoküre içinde sürükler (frame-dragging). Penrose süreci ile kara deliğin dönme enerjisinin %29.29'a kadarı çekilebilir.\n2. AdS/CFT ve Ryu-Takayanagi ("It from Qubit"): Sınır yüzeyindeki kuantum dolanıklık entropisi S_A, içerideki yerçekimli uzayın minimal yüzey alanına Area(γ_A)/(4G_Nℏ) eşittir. Dolanıklık kesilirse uzay-zaman dokusu kopar.\n3. ER = EPR Hipotezi (Maldacena & Susskind): Kuantum dolanık parçacıklar (EPR), uzay-zamanın arka planında mikroskobik Einstein-Rosen solucan deliği köprüleriyle (ER) birbirine bağlıdır.\n4. Wolfram Ruliad & Hipergraf Ağı: Uzay ayrık düğümlerden oluşan bir hipergraf ağıdır; zaman ise bu ağın algoritmik kurallarla adım adım yeniden yazılmasıdır.`,
+      contentEn: `21st-century theoretical physics reveals that space and time are not fundamental primitives, but emergent holographic projections woven from quantum entanglement and algorithmic hypergraph rewriting.\n\n1. Kerr Black Holes & Penrose Process: Rotating black holes drag spacetime within their ergosphere, allowing extraction of up to 29.29% of their mass-energy.\n2. AdS/CFT & Ryu-Takayanagi ("It from Qubit"): Boundary entanglement entropy S_A equals bulk minimal surface area Area(γ_A)/(4G_Nℏ).\n3. ER = EPR Conjecture: Entangled quantum pairs (EPR) are linked by microscopic Einstein-Rosen wormhole bridges (ER).\n4. Wolfram Ruliad & Hypergraphs: Spacetime emerges from discrete hypergraph rewriting rules within the Ruliad.`
     }
   ]
 };

@@ -14,6 +14,8 @@ from universe_info import (
     kerr_black_hole_properties,
     ryu_takayanagi_entropy,
     landauer_stream_analysis,
+    higgs_yukawa_kinematics,
+    wolfram_hypergraph_dimension,
     SOLAR_MASS,
     KB,
     HBAR,
@@ -104,6 +106,20 @@ class TestUniversePhysics(unittest.TestCase):
         self.assertAlmostEqual(land_balanced["shannon_entropy"], 1.0, places=4)
         expected_joules = 8 * KB * 300.0 * math.log(2.0)
         self.assertAlmostEqual(land_balanced["total_dissipated_joules"], expected_joules, places=25)
+
+    def test_higgs_yukawa_kinematics(self):
+        # Top quark (~172,760 MeV) has Yukawa coupling near 1 (~0.992)
+        top = higgs_yukawa_kinematics(172760.0, 0.8660254)
+        self.assertAlmostEqual(top["lorentz_gamma"], 2.0, places=2)
+        self.assertAlmostEqual(top["yukawa_coupling"], 0.992, places=2)
+        self.assertGreater(top["margolus_levitin_ops_sec"], 1e26)
+
+    def test_wolfram_hypergraph_dimension(self):
+        hg = wolfram_hypergraph_dimension(32, 96)
+        self.assertEqual(hg["nodes"], 32)
+        self.assertEqual(hg["edges"], 96)
+        self.assertEqual(hg["avg_degree"], 6.0)
+        self.assertTrue(2.0 <= hg["emergent_dimension"] <= 4.0)
 
 
 if __name__ == "__main__":

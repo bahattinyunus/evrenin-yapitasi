@@ -177,6 +177,41 @@ def landauer_stream_analysis(bitstream: str, temp_kelvin: float = 300.0) -> Dict
     }
 
 
+def higgs_yukawa_kinematics(mass_mev: float, beta_vc: float = 0.866) -> dict:
+    """Calculate Standard Model Higgs Yukawa coupling, Lorentz factor, relativistic energy & Margolus-Levitin bound."""
+    b = max(0.0, min(0.999999, beta_vc))
+    gamma = 1.0 / math.sqrt(1.0 - b * b)
+    vev_mev = 246220.0  # Higgs VEV ~ 246.22 GeV
+    yukawa = (math.sqrt(2.0) * mass_mev) / vev_mev if mass_mev > 0 else 0.0
+    total_energy_mev = (mass_mev * gamma) if mass_mev > 0 else 1.0
+    total_energy_joules = total_energy_mev * 1e6 * EV_JOULE
+    max_ops = (2.0 * total_energy_joules) / (math.pi * HBAR)
+    return {
+        "mass_mev": mass_mev,
+        "beta_vc": b,
+        "lorentz_gamma": gamma,
+        "yukawa_coupling": yukawa,
+        "total_energy_mev": total_energy_mev,
+        "total_energy_joules": total_energy_joules,
+        "margolus_levitin_ops_sec": max_ops
+    }
+
+
+def wolfram_hypergraph_dimension(node_count: int, edge_count: int) -> dict:
+    """Estimate emergent Hausdorff-like spatial dimension from a causal hypergraph network."""
+    v = max(2, int(node_count))
+    e = max(1, int(edge_count))
+    avg_degree = (2.0 * e) / v
+    raw_dim = math.log(e) / math.log(v) * 2.1
+    dim = max(1.0, min(4.0, raw_dim))
+    return {
+        "nodes": v,
+        "edges": e,
+        "avg_degree": avg_degree,
+        "emergent_dimension": dim
+    }
+
+
 def format_sci(val: float, digits: int = 3) -> str:
     if val == 0:
         return "0"
@@ -205,10 +240,12 @@ def run_interactive():
         print("7. Dönen (Kerr) Kara Delik & Ergoküre (Penrose Enerjisi)")
         print("8. Ryu-Takayanagi AdS/CFT Holografik Dolanıklık Entropisi")
         print("9. Bit Akışı & Shannon/Landauer Silme Termodinamiği")
-        print("10. Seth Lloyd Evrensel Kuantum Bilgisayarı Özeti")
-        print("11. Çıkış")
+        print("10. Standart Model Higgs Yukawa & Relativistik Kinematik")
+        print("11. Wolfram Ruliad Hipergraf & Beliren Uzay Boyutu")
+        print("12. Seth Lloyd Evrensel Kuantum Bilgisayarı Özeti")
+        print("13. Çıkış")
         
-        choice = input("\nSeçiminiz (1-11): ").strip()
+        choice = input("\nSeçiminiz (1-13): ").strip()
         if choice == "1":
             try:
                 m_sun = float(input("Kara Delik Kütlesi (Güneş Kütlesi, örn 1, 4.3e6 [Sgr A*], 6.5e9 [M87*]): ") or "1")
@@ -314,13 +351,36 @@ def run_interactive():
             except ValueError:
                 print("Geçersiz sayı girdiniz.")
         elif choice == "10":
+            try:
+                m_mev = float(input("Parçacık Durgun Kütlesi (MeV/c², örn 0.511 [e-], 125100 [Higgs], 172760 [Üst Kuark]): ") or "172760")
+                beta = float(input("Relativistik Hız β = v/c (0 - 0.9999, örn 0.866): ") or "0.866")
+                sm = higgs_yukawa_kinematics(m_mev, beta)
+                print("\n--- STANDART MODEL & HİGGS YUKAWA SONUÇLARI ---")
+                print(f"Lorentz Faktörü (γ): {sm['lorentz_gamma']:.4f}")
+                print(f"Higgs Yukawa Bağlaşımı (y_f): {sm['yukawa_coupling']:.6f}")
+                print(f"Toplam Relativistik Enerji: {format_sci(sm['total_energy_mev'])} MeV ({format_sci(sm['total_energy_joules'])} J)")
+                print(f"Margolus-Levitin Maksimum İşlem Hızı: {format_sci(sm['margolus_levitin_ops_sec'])} op/s")
+            except ValueError:
+                print("Geçersiz sayı girdiniz.")
+        elif choice == "11":
+            try:
+                v_cnt = int(input("Hipergraf Düğüm Sayısı |V| (örn 32): ") or "32")
+                e_cnt = int(input("Nedensel Hiper-Kenar Sayısı |E| (örn 96): ") or "96")
+                hg = wolfram_hypergraph_dimension(v_cnt, e_cnt)
+                print("\n--- WOLFRAM RULIAD HİPERGRAF SONUÇLARI ---")
+                print(f"Düğüm Sayısı |V|: {hg['nodes']}, Bağ Sayısı |E|: {hg['edges']}")
+                print(f"Ortalama Bağ Derecesi: {hg['avg_degree']:.2f}")
+                print(f"Beliren (Emergent) Hausdorff Boyutu D_H: {hg['emergent_dimension']:.3f} D")
+            except ValueError:
+                print("Geçersiz sayı girdiniz.")
+        elif choice == "12":
             print("\n--- SETH LLOYD: EVRENSEL KUANTUM BİLGİSAYARI (2002/2006) ---")
             print("Evrenin Yaşı: ~13.8 Milyar Yıl")
             print("Toplam Kütle-Enerji: ~10^54 kg (~10^71 Joule)")
             print("Büyük Patlamadan Beri Yapılan Toplam Kuantum İşlemi (N_op): ~ 10^122 İşlem")
             print("Evrende Kayıtlı Maksimum Bilgi (I_univ): ~ 10^92 Bit")
             print("Sonuç: Doğa bir bilgisayar gibi davranmaz; bizzat kendini hesaplayan bir kuantum bilgisayarıdır.")
-        elif choice == "11":
+        elif choice == "13":
             print("Görüşmek üzere!")
             break
         else:
@@ -344,6 +404,10 @@ if __name__ == "__main__":
             assert rt["entanglement_entropy"] > 0
             land = landauer_stream_analysis("0101", 300)
             assert land["total_dissipated_joules"] > 0
+            sm = higgs_yukawa_kinematics(172760, 0.866)
+            assert sm["yukawa_coupling"] > 0.98
+            hg = wolfram_hypergraph_dimension(32, 96)
+            assert 1.0 <= hg["emergent_dimension"] <= 4.0
             print("Tüm self-test testleri başarıyla geçti!")
         elif sys.argv[1] == "--json":
             data = {
@@ -351,6 +415,8 @@ if __name__ == "__main__":
                 "solar_black_hole": black_hole_properties(SOLAR_MASS),
                 "kerr_example": kerr_black_hole_properties(SOLAR_MASS, 0.9),
                 "ryu_takayanagi_example": ryu_takayanagi_entropy(math.pi / 2),
+                "standard_model_top_quark": higgs_yukawa_kinematics(172760, 0.866),
+                "wolfram_hypergraph_example": wolfram_hypergraph_dimension(32, 96),
                 "scales": COSMIC_SCALES_DATA
             }
             print(json.dumps(data, indent=2))

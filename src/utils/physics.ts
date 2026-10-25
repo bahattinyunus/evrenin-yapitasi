@@ -203,6 +203,56 @@ export function calculateRyuTakayanagi(
 }
 
 /**
+ * Standard Model Higgs Yukawa & Relativistic Kinematics
+ */
+export function calculateRelativisticParticle(massMeV: number, betaVc: number = 0.866): {
+  beta: number;
+  gamma: number;
+  yukawaCoupling: number;
+  totalEnergyMeV: number;
+  totalEnergyJoules: number;
+  maxOpsPerSec: number;
+} {
+  const beta = Math.max(0, Math.min(0.999999, betaVc));
+  const gamma = 1 / Math.sqrt(1 - beta ** 2);
+  const higgsVevMeV = 246220; // 246.22 GeV
+  const yukawaCoupling = massMeV > 0 ? (Math.SQRT2 * massMeV) / higgsVevMeV : 0;
+  const totalEnergyMeV = massMeV > 0 ? massMeV * gamma : 1000 * gamma;
+  const totalEnergyJoules = totalEnergyMeV * 1e6 * CONSTANTS.eV;
+  const maxOpsPerSec = (2 * totalEnergyJoules) / (Math.PI * CONSTANTS.hbar);
+  return {
+    beta,
+    gamma,
+    yukawaCoupling,
+    totalEnergyMeV,
+    totalEnergyJoules,
+    maxOpsPerSec
+  };
+}
+
+/**
+ * Wolfram Hypergraph emergent dimension estimator
+ */
+export function calculateHypergraphMetrics(nodeCount: number, edgeCount: number): {
+  nodeCount: number;
+  edgeCount: number;
+  avgDegree: number;
+  emergentDimension: number;
+} {
+  const V = Math.max(2, nodeCount);
+  const E = Math.max(1, edgeCount);
+  const avgDegree = (2 * E) / V;
+  const rawDim = (Math.log(E + 1) / Math.log(V)) * 2.15;
+  const emergentDimension = Math.min(4.0, Math.max(1.0, rawDim));
+  return {
+    nodeCount: V,
+    edgeCount: E,
+    avgDegree,
+    emergentDimension
+  };
+}
+
+/**
  * Format numbers into compact readable scientific notation
  */
 export function formatScientific(num: number, digits: number = 2): string {
